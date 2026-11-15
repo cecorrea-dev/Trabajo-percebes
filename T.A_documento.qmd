@@ -1,0 +1,119 @@
+---
+title: "Complejidad estructural y comunidades bentónicas"
+author: "Carlos Correa"
+lang: es
+bibliography: referencias.bib
+format:
+  html:
+    toc: true
+    embed-resources: true
+    mainfont: "Arial, sans-serif"
+    fontsize: 12pt
+    css: estilo.css
+---
+
+
+
+## Introducción
+
+Los hábitats estructuralmente complejos ofrecen una mayor variedad de microhábitats y en general, sostienen más especies y mayores abundancias que los hábitats simples [@Carvalho2017]. La complejidad de hábitats ha sido estudiada en diversos ecosistemas, entre los que resaltan los ecosistemas costeros. Entre ellos, los sustratos duros como arrecifes, estructuras artificiales o madera a la deriva, funcionan como superficies de asentamiento y refugio para invertebrados, y pueden ser una vía de transporte de especies [@Convey2002; @St.Pierre2014].
+
+Sin embargo, la forma en que la complejidad estructural moldea las comunidades sigue siendo poco clara, en parte porque cambia con las condiciones del medio, como la zona de marea, y con las características de cada grupo de organismos [@witte2025].
+
+En este trabajo se realiza un análisis exploratorio de datos (EDA) a partir de información de un experimento llevado a cabo en el Mar de Wadden (Países Bajos), en el cual se  instalaron estructuras con tres niveles de complejidad en zonas intermareales y submareales [@witte2025].
+
+## Objetivo
+
+Analizar cómo varían abundancia de percebes y la riqueza taxonómican entre los tres niveles de complejidad y las dos zonas de marea (intermareal y  submareal).
+
+## Metodología
+Los datos provienen del repositorio NIOZ (Royal Netherlands Institute for Sea Research) y se encuentran asociados al estudio realizado por @witte2025. Para este estudio se instalaron estructuras con forma piramidal de tres niveles de complejidad (baja, media y alta) en zonas intermareales y submareales del Mar de Wadden. Posteriormente, se tomaron muestras de dichas estructuras y se contaron los organismos presentes en cada una [@witte2025datos].
+
+Para este EDAD se analizaron cuatro variables: dos categóricas (zona y  complejidad) y dos numericas (abundancia de percebes y riqueza taxonómica).
+
+| Variable | Tipo | Descripción |
+|---|---|---|
+| zona | Categórica | Intermareal o submareal |
+| complejidad | Categórica ordinal |Baja, media o  alta |
+| percebes_est | Numérica | Abundancia estimada de percebes por muestra |
+| riqueza | Numérica | Numéro de grupos taxonómicos presentes en cada muestra |
+
+:Variables utilizadas en el análisis exploratorio {#tbl-colwidths}
+
+Del archivo original de abundancias, el cual contenía 1.278 muestras y 32 columnas, se tomó únicamente la información necesaria para los cuatros variables para el análisis. Se conservaron los datos de la cara frontal de la estructura, porque las demás partes tenían pocos datos o  valores de relleno que no representan conteos reales.
+
+Del código de cada sitio se obtuvo la zona. La I indica zona intermareal y la letra S zona submareal. La complejidad fue tomada de los niveles LV1, LV2, LV3, que son correspondiente a complejidad baja, media y alta. Para determinar la abundancia de percebes, se estimó dividiendo el conteo por la fracción de la muestra que fue analizada, y para la riqueza se calculó como el número de grupos taxonómicos con al menos un individuo por muestra. Después del proceso, se obtuvo una base final de 533 muestras sin  valores faltantes.
+
+## Análisis 
+
+Para llevar a cabo el análisis se empleó R, dentro de un documento de Quarto. Lo primero, fue revisar la estructura de los datos. Luego se calculó la estadística descriptiva por zonas y niveles de complejidad, se realizaron gráficos que comparan abundancia de percebes y la riqueza entre grupos.
+
+## Análisis exploratorio de datos
+
+```{r}
+#| message: false
+#| warning: false
+library(tidyverse)
+library(readxl)
+
+datos <- read_excel("datos_eda.xlsx") |>
+  mutate(
+    zona = factor(zona),
+    complejidad = factor(complejidad, levels = c("Baja", "Media", "Alta"))
+  )
+
+glimpse(datos)
+```
+
+
+Se calcularon la media, la mediana y la desviación estándar de la abundancia de percebes y la riqueza taxonómica para cada combinación de zona y complejidad.
+
+
+```{r}
+datos |>
+  group_by(zona, complejidad) |>
+  summarise(
+    n = n(),
+    percebes_media = round(mean(percebes_est), 1),
+    percebes_mediana = round(median(percebes_est), 1),
+    percebes_sd = round(sd(percebes_est), 1),
+    riqueza_media = round(mean(riqueza), 2),
+    riqueza_mediana = median(riqueza),
+    .groups = "drop"
+  )
+```
+
+### Abundancia de percebes por zona y complejidad
+
+```{r}
+#| label: fig-percebes
+#| fig-cap: "Abundancia de percebes según el nivel de complejidad y la zona de marea."
+ggplot(datos, aes(x = complejidad, y = log10(percebes_est + 1), fill = zona)) +
+  geom_boxplot(alpha = 0.8) +
+  labs(
+    x = "Complejidad estructural",
+    y = "log10(percebes + 1)",
+    fill = "Zona"
+  ) +
+  theme_minimal()
+```
+
+
+```{r}
+#| label: fig-riqueza
+#| fig-cap: "Riqueza taxonómica según el nivel de complejidad y la zona de marea."
+ggplot(datos, aes(x = complejidad, y = riqueza, fill = zona)) +
+  geom_boxplot(alpha = 0.8) +
+  labs(
+    x = "Complejidad estructural",
+    y = "Número de grupos taxonómicos",
+    fill = "Zona"
+  ) +
+  theme_minimal()
+```
+En la @fig-percebes se puede observar que la abundancia de los percebes fue mayor en zona intermareal, que en la submareal en los tres niveles de complejidad. Por otro lado,  las diferencias entre complejidad baja, media y alta fueron pequeñas y no siguieron una tendencia clara. La riqueza taxonómica @fig-riqueza, no  presentó gran variabilidad ni solapamiento  entre grupos,  con  diferencias pequeñas entre zonas.
+
+
+**Nota sobre el  uso  de IA:**
+En el desarrollo de esta actividad empleo el uso de IA para filtrar los datos del archivo datos_eda.xlsx a partir del original, en la sugerencia de códigos como mainfont: "Arial, sans-serif". La estructura del trabajo, la ejecución de códigos y la interpretación de los resultados fueron realizados por mi persona.
+
