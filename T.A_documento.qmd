@@ -1,11 +1,17 @@
 ---
 title: "Complejidad estructural y comunidades bentónicas"
-author: "Carlos Correa"
+author: "Carlos Correa, C.C 1002487598"
+date: today
+date-format: long
 lang: es
 bibliography: referencias.bib
+csl: apa.csl
 format:
   html:
     toc: true
+    toc-title: "contenido"
+    code-fold: true
+    self-contained: true
     embed-resources: true
     mainfont: "Arial, sans-serif"
     fontsize: 12pt
@@ -13,84 +19,162 @@ format:
 ---
 
 
-
 ## Introducción
 
-Los hábitats estructuralmente complejos ofrecen una mayor variedad de microhábitats y en general, sostienen más especies y mayores abundancias que los hábitats simples [@Carvalho2017]. La complejidad de hábitats ha sido estudiada en diversos ecosistemas, entre los que resaltan los ecosistemas costeros. Entre ellos, los sustratos duros como arrecifes, estructuras artificiales o madera a la deriva, funcionan como superficies de asentamiento y refugio para invertebrados, y pueden ser una vía de transporte de especies [@Convey2002; @St.Pierre2014].
+La mayoría de los hábitats en el planeta son hábitats superficiales, desde las fosas abisales hasta las cimas de las montañas, desde los arrecifes de coral hasta la tundra. Estos hábitats muestran un amplio rango de complejidades estructurales, desde superficies relativamente simples y planas hasta estructuras tridimensionales (3D) muy complejas [@TorresPulliza2020].
 
-Sin embargo, la forma en que la complejidad estructural moldea las comunidades sigue siendo poco clara, en parte porque cambia con las condiciones del medio, como la zona de marea, y con las características de cada grupo de organismos [@witte2025].
+La complejidad estructural de los hábitats puede ser definida como la estructura física tridimensional de un ecosistema, que cumple un papel fundamental en la mediación de las comunidades biológicas [@Helder2022].  La complejidad estructural de los hábitats naturales suele estar proporcionada por árboles, pastos, corales. Una estructura tridimensional muy compleja brinda un espacio de hábitat más heterogéneo y, por tanto, una variedad de tipos de refugio, oportunidad de alimentación y recursos, los cuales están asociados a una amplia diversidad y abundancia de especies [@Jones1994; @Richardson2017]. La complejidad también influye en la ubicación y la intensidad de procesos ecosistémicos importantes, incluida la depredación y la eficiencia de la alimentación, al proporcionar refugios físicos para las presas y aumentar la superficie para el pastoreo [@Hixon1993; @Grabowski2004].
 
-En este trabajo se realiza un análisis exploratorio de datos (EDA) a partir de información de un experimento llevado a cabo en el Mar de Wadden (Países Bajos), en el cual se  instalaron estructuras con tres niveles de complejidad en zonas intermareales y submareales [@witte2025].
+En los ecosistemas marino-costeros existe una amplia variedad de sustratos duros y firmes que pueden ser perforados o colonizados por diferentes organismos. Estos sustratos varían desde partículas de arena gruesa hasta extensas superficies de lecho marino litificado, e incluyen estructuras de origen biológico, como los esqueletos de organismos vivos y muertos, además de madera y estructuras artificiales [@Taylor2003]. Debido a sus características físicas, estos sustratos pueden generar espacios y superficies de asentamiento que favorecen la presencia de diferentes organismos. En este sentido, los arrecifes, las estructuras artificiales y la madera a la deriva pueden funcionar como lugares de fijación y refugio para invertebrados, además de constituir una vía de transporte de especies [@Convey2002; @StPierre2014].
+
+A nivel mundial, los sustratos duros cubren una proporción relativamente pequeña del ambiente bentónico marino; sin embargo, representan una fracción importante de las áreas costeras y sustentan una biodiversidad relativamente alta [@Gutierrez2022]. Las comunidades de invertebrados marinos asociadas a estos sustratos están conformadas por diversos organismos sésiles o sedentarios, muchos de los cuales se alimentan por suspensión. Entre estos organismos se encuentran ascidias, percebes, bivalvos, briozoos, cnidarios, esponjas y diferentes grupos de poliquetos que construyen tubos [@Wahl2009].
+
+Entre los organismos que conforman estas comunidades, destacan los percebes, los cuales se encuentran desde la zona de salpicadura hasta las profundidades abisales del océano. Colonizan diferentes superficies duras disponibles, como conchas de moluscos, rocas y pilotes de muelles. En mar abierto, pueden encontrarse adheridos a objetos flotantes como troncos, boyas, botellas de vidrio y plástico. También existen especies parásitas que se asocian con peces, reptiles marinos y ballenas. A nivel mundial, presentan una amplia distribución, desde aguas tropicales hasta las regiones polares [@Buckeridge2022]. Entre los principales grupos de percebes se encuentran los de tipo bellota, que carecen de pedúnculo y se fijan directamente al sustrato, y los pedunculados, conocidos comúnmente como percebes de cuello de ganso, que presentan un tallo carnoso mediante el cual se adhieren a diferentes superficies. También existen formas parasitarias que viven asociadas a otros animales, como peces, ballenas y otros crustáceos. Estas diferencias en su forma de vida y asociación con los sustratos reflejan la diversidad ecológica del grupo [@Buckeridge2022].
+
+La zona intermareal, también conocida como zona litoral, comprende el área costera que queda expuesta al aire durante la bajamar y sumergida durante la pleamar [@Castro2007]. Debido a esta alternancia, se caracteriza por presentar cambios constantes en las condiciones ambientales, principalmente en la humedad, temperatura y salinidad, además de estar sometida a la acción del oleaje. Estas condiciones influyen en la distribución de los organismos que habitan en ella, los cuales pueden establecerse a diferentes niveles de elevación según su capacidad para tolerar los periodos de exposición al aire. Entre los organismos que habitan estos ambientes se encuentran algas, moluscos, cangrejos y percebes, estos últimos capaces de fijarse firmemente a superficies rocosas y retener agua en su interior durante los periodos de bajamar, lo que les permite reducir la pérdida de humedad [@Konar2009; @NatGeo2023].
+
+Por su parte, la zona submareal o sublitoral se extiende desde el límite inferior de la zona intermareal hacia las áreas permanentemente sumergidas del ambiente marino [@Castro2007].  A diferencia de la zona intermareal, sus organismos no están sometidos a periodos regulares de exposición directa al aire, por lo que las condiciones de inmersión son más constantes. La composición de sus comunidades bentónicas depende, entre otros factores, de las características del fondo marino y de la intensidad del oleaje. En los sustratos rocosos pueden encontrarse organismos como algas, mejillones y percebes adheridos a las superficies, mientras que en fondos arenosos o fangosos predominan organismos asociados al sedimento, como moluscos, gusanos y equinodermos [@Konar2009].
+
+La complejidad estructural de los hábitats y las condiciones ambientales propias de cada zona de marea son factores que pueden llegar a tener influencia en la composición y distribución de las comunidades bentónicas. Las diferentes características entre las zonas intermareal y submareal, junto con la disponibilidad de superficies y espacios que ofrecen las estructuras, pueden crear distintas condiciones para el establecimiento de organismos que colonizan. En este sentido, evaluar de forma conjunta estos factores permite comprender cómo varían la abundancia de percebes y la riqueza taxonómica de las comunidades asociadas a las estructuras estudiadas.
+
 
 ## Objetivo
 
-Analizar cómo varían abundancia de percebes y la riqueza taxonómican entre los tres niveles de complejidad y las dos zonas de marea (intermareal y  submareal).
+El objetivo de este trabajo es responder la siguiente pregunta de investigación: ¿cómo varían la abundancia de percebes y la riqueza taxonómica en los diferentes niveles de complejidad estructural y entre zonas intermareal y submareal? Se plantea como hipótesis que el aumento de la complejidad estructural favorece una mayor abundancia de percebes y una mayor riqueza taxonómica, y que estas respuestas pueden presentar diferencias entre las zonas de marea.
+
 
 ## Metodología
-Los datos provienen del repositorio NIOZ (Royal Netherlands Institute for Sea Research) y se encuentran asociados al estudio realizado por @witte2025. Para este estudio se instalaron estructuras con forma piramidal de tres niveles de complejidad (baja, media y alta) en zonas intermareales y submareales del Mar de Wadden. Posteriormente, se tomaron muestras de dichas estructuras y se contaron los organismos presentes en cada una [@witte2025datos].
 
-Para este EDAD se analizaron cuatro variables: dos categóricas (zona y  complejidad) y dos numericas (abundancia de percebes y riqueza taxonómica).
+### Área de estudio
 
-| Variable | Tipo | Descripción |
-|---|---|---|
-| zona | Categórica | Intermareal o submareal |
-| complejidad | Categórica ordinal |Baja, media o  alta |
-| percebes_est | Numérica | Abundancia estimada de percebes por muestra |
-| riqueza | Numérica | Numéro de grupos taxonómicos presentes en cada muestra |
 
-:Variables utilizadas en el análisis exploratorio {#tbl-colwidths}
+Los datos provienen del experimento de @witte2025, realizado en el mar de Wadden neerlandés, un extenso sistema de fondos blandos intermareales entre Den Helder (Países Bajos) y Esbjerg (Dinamarca). Las estructuras se instalaron en dos zonas adyacentes: una intermareal, a una profundidad media de −65 cm, expuesta al aire cerca del 18 % del tiempo, y una submareal, a −171 cm, que nunca queda expuesta.
 
-Del archivo original de abundancias, el cual contenía 1.278 muestras y 32 columnas, se tomó únicamente la información necesaria para los cuatros variables para el análisis. Se conservaron los datos de la cara frontal de la estructura, porque las demás partes tenían pocos datos o  valores de relleno que no representan conteos reales.
+### Diseño experimental
 
-Del código de cada sitio se obtuvo la zona. La I indica zona intermareal y la letra S zona submareal. La complejidad fue tomada de los niveles LV1, LV2, LV3, que son correspondiente a complejidad baja, media y alta. Para determinar la abundancia de percebes, se estimó dividiendo el conteo por la fracción de la muestra que fue analizada, y para la riqueza se calculó como el número de grupos taxonómicos con al menos un individuo por muestra. Después del proceso, se obtuvo una base final de 533 muestras sin  valores faltantes.
+Para este estudio, se emplearon estructuras impresas en 3D con PLA (ácido poliláctico), diseñadas a partir de pirámides fractales de Sierpiński. Cada nivel de complejidad corresponde a una iteración distinta de la misma figura: la 1.ª (complejidad baja, sin grietas), la 3.ª (media, con subpirámides y grietas de al menos 8,2 cm de altura) y la 5.ª (alta, con grietas de al menos 2 cm). Las tres versiones comparten la base (46,5 × 46,5 cm), la forma y las dimensiones externas, así que difieren en la complejidad y no en el tamaño.
 
-## Análisis 
 
-Para llevar a cabo el análisis se empleó R, dentro de un documento de Quarto. Lo primero, fue revisar la estructura de los datos. Luego se calculó la estadística descriptiva por zonas y niveles de complejidad, se realizaron gráficos que comparan abundancia de percebes y la riqueza entre grupos.
+Cada réplica consistió en un marco de acero con una estructura de cada nivel, separadas unos 50 cm. Se instalaron en ambas zonas en mayo de 2021 y se recuperaron en agosto de 2021, al final de una temporada de crecimiento.
 
-## Análisis exploratorio de datos
+### Trabajo  de laboratorio
+
+De una cara de cada estructura se tomaron 10 muestras, que se fijaron en formaldehído al 6 % con rosa de Bengala y se analizaron contando los organismos de cada taxón. Cuando una muestra tenía más de 100 percebes, se contó un submuestreo y se dividió por la fracción de superficie evaluada para estimar el total. Los individuos que se desprendieron y quedaron en el recipiente (el residuo) se contaron por aparte. Como los percebes del residuo no podían reconstruirse, el conteo de percebes se hizo solo sobre la cara de la muestra.
+
+
+### Procesamiento y análisis de datos
+
+Del archivo original (1 279 filas y 32 columnas) se conservaron las 533 muestras de la cara frontal. Se derivaron la zona, el nivel de complejidad (baja, media y alta), la abundancia de percebes (conteo dividido por la fracción submuestreada) y la riqueza taxonómica (número de taxones presentes, de 21 registrados). El código completo del procesamiento se presenta a continuación. El análisis, realizado en R con Quarto, incluyó medidas de resumen por zona y complejidad (mediana, rango intercuartílico, mínimo, máximo y porcentaje de ceros), figuras y un análisis de varianza (ANOVA) de dos factores (zona y complejidad, con su interacción) aplicado a la abundancia de percebes transformada con log10(x + 1) y a la riqueza taxonómica, cuyos supuestos se revisaron con gráficos de residuos. Como las muestras de una misma estructura no son independientes y hay muchos ceros, los resultados se interpretan como evidencia exploratoria. Las variables resultantes se describen en la @tbl-variables.
+
+
+```{r}
+#| label: tbl-variables
+#| tbl-cap: "Variables utilizadas en el análisis exploratorio"
+
+variables <- data.frame(
+  Variable = c("sitio", "zona", "complejidad", "percebes_est", "riqueza"),
+  Tipo = c("Categórica", "Categórica", "Categórica ordinal", "Numérica", "Numérica"),
+  Descripción = c(
+    "Código de la plataforma (por ejemplo, BI1)",
+    "Intermareal o submareal",
+    "Baja, media o alta (iteraciones 1.ª, 3.ª y 5.ª)",
+    "Abundancia estimada de percebes por muestra (conteo dividido por la fracción submuestreada)",
+    "Número de taxones presentes en cada muestra (de 21 registrados)"
+  )
+)
+
+knitr::kable(variables, align = "lll")
+```
 
 ```{r}
 #| message: false
 #| warning: false
 library(tidyverse)
-library(readxl)
 
-datos <- read_excel("datos_eda.xlsx") |>
+bruto <- read_csv("abundances.csv", show_col_types = FALSE)
+
+taxones <- names(bruto)[which(names(bruto) == "Barnacles"):which(names(bruto) == "Ensis sp.")]
+
+datos <- bruto |>
+  filter(Side == "Front") |>
   mutate(
-    zona = factor(zona),
-    complejidad = factor(complejidad, levels = c("Baja", "Media", "Alta"))
-  )
+    zona = factor(if_else(str_sub(Site, 2, 2) == "I", "Intermareal", "Submareal")),
+    complejidad = factor(
+      recode(Level, LV1 = "Baja", LV2 = "Media", LV3 = "Alta"),
+      levels = c("Baja", "Media", "Alta")
+    ),
+    percebes_est = Barnacles / `Subsample barnacles`,
+    riqueza = rowSums(across(all_of(taxones), ~ .x > 0))
+  ) |>
+  select(sitio = Site, zona, complejidad, percebes_est, riqueza)
 
+stopifnot(nrow(datos) == 533)
 glimpse(datos)
 ```
 
 
-Se calcularon la media, la mediana y la desviación estándar de la abundancia de percebes y la riqueza taxonómica para cada combinación de zona y complejidad.
 
+
+Se calcularon la mediana, el rango intercuartílico (RIC), los valores mínimo y máximo y el porcentaje de ceros de la abundancia de percebes (@tbl-percebes) y de la riqueza taxonómica (@tbl-riqueza) para cada combinación de zona y complejidad.
 
 ```{r}
-datos |>
-  group_by(zona, complejidad) |>
-  summarise(
-    n = n(),
-    percebes_media = round(mean(percebes_est), 1),
-    percebes_mediana = round(median(percebes_est), 1),
-    percebes_sd = round(sd(percebes_est), 1),
-    riqueza_media = round(mean(riqueza), 2),
-    riqueza_mediana = median(riqueza),
-    .groups = "drop"
-  )
+#| label: tbl-percebes
+#| tbl-cap: "Resumen de la abundancia de percebes por zona y nivel de complejidad"
+
+resumir <- function(x) {
+  datos |>
+    group_by(zona, complejidad) |>
+    summarise(
+      n = n(),
+      mediana = median({{ x }}),
+      RIC = IQR({{ x }}),
+      minimo = min({{ x }}),
+      maximo = max({{ x }}),
+      ceros = round(mean({{ x }} == 0) * 100, 1),
+      .groups = "drop"
+    )
+}
+
+nombres <- c("Zona", "Complejidad", "n", "Mediana", "RIC", "Mínimo", "Máximo", "Ceros (%)")
+
+resumir(percebes_est) |>
+  knitr::kable(col.names = nombres, 
+               align = "llrrrrrr",
+               digits = 1,
+               format.args = list(decimal.mark = ",")
+               )
 ```
+
+```{r}
+#| label: tbl-riqueza
+#| tbl-cap: "Resumen de la riqueza taxonómica por zona y nivel de complejidad"
+
+resumir(riqueza) |>
+  knitr::kable(col.names = nombres, 
+               align = "llrrrrrr",
+               digits = 1,
+               format.args = list(decimal.mark = ",")
+               )
+  
+```
+
+
 
 ### Abundancia de percebes por zona y complejidad
 
+
 ```{r}
-#| label: fig-percebes
-#| fig-cap: "Abundancia de percebes según el nivel de complejidad y la zona de marea."
+#| label: fig-abundancia
+#| fig-cap: "Abundancia de percebes según el nivel de complejidad y la zona de marea"
+
 ggplot(datos, aes(x = complejidad, y = log10(percebes_est + 1), fill = zona)) +
-  geom_boxplot(alpha = 0.8) +
+  geom_boxplot(alpha = 0.6, outlier.shape = NA) +
+  geom_jitter(
+    position = position_jitterdodge(jitter.width = 0.15, dodge.width = 0.75),
+    alpha = 0.35, size = 0.8
+  ) +
   labs(
+    title = "Abundancia de percebes por zona y complejidad",
     x = "Complejidad estructural",
     y = "log10(percebes + 1)",
     fill = "Zona"
@@ -98,22 +182,107 @@ ggplot(datos, aes(x = complejidad, y = log10(percebes_est + 1), fill = zona)) +
   theme_minimal()
 ```
 
+La abundancia de percebes fue mayor en el intermareal que en el submareal en los tres niveles de complejidad (medianas de 114 a 143,5 frente a 6 a 14 individuos por muestra; @fig-abundancia, @tbl-percebes). Entre niveles de complejidad las diferencias fueron pequeñas y no siguieron una tendencia clara. Además, entre el 27 y el 33 % de las muestras del submareal no tuvo percebes, frente al 2 a 3 % del intermareal.
+
+## Distribución de la abundancia de percebes
+
+```{r}
+#| label: fig-histograma
+#| fig-cap: "Distribución de la abundancia de percebes en cada zona"
+
+ggplot(datos, aes(x = log10(percebes_est + 1), fill = zona)) +
+  geom_histogram(bins = 30, alpha = 0.8, show.legend = FALSE) +
+  facet_wrap(~ zona) +
+  labs(
+    title = "Distribución de la abundancia de percebes por zona",
+    x = "log10(percebes + 1)",
+    y = "Número de muestras"
+  ) +
+  theme_minimal()
+```
+
+El histograma (@fig-histograma) muestra que 70 de las 235 muestras del submareal (29,8 %) no tuvieron percebes, frente a 8 de 298 (2,7 %) en el intermareal.
+
+
+## ANOVA de la abundancia de percebes
+
+```{r}
+modelo_abund <- aov(log10(percebes_est + 1) ~ zona * complejidad, data = datos)
+summary(modelo_abund)
+```
+```{r}
+#| label: fig-residuos
+#| fig-cap: "Diagnóstico de los residuos del ANOVA de la abundancia"
+
+par(mfrow = c(1, 2))
+plot(modelo_abund, which = 1:2)
+```
+
+El ANOVA de dos factores sobre log10(percebes + 1) mostró un efecto significativo de la zona (F(1, 527) = 129,9; p < 0,001), mientras que ni la complejidad (F(2, 527) = 0,07; p = 0,93) ni la interacción entre zona y complejidad (F(2, 527) = 0,51; p = 0,60) fueron significativas. Es decir, la abundancia de percebes difirió entre zonas, pero no entre niveles de complejidad, por lo que estos datos no respaldan la parte de la hipótesis que esperaba más percebes a mayor complejidad. Los residuos (@fig-residuos) se apartan de una distribución normal, sobre todo por las muestras sin percebes, y las muestras de una misma estructura no son independientes, por lo que estos resultados deben tomarse como evidencia exploratoria.
+
+## Riqueza taxonómica por zona y complejidad
 
 ```{r}
 #| label: fig-riqueza
-#| fig-cap: "Riqueza taxonómica según el nivel de complejidad y la zona de marea."
+#| fig-cap: "Riqueza taxonómica según el nivel de complejidad y la zona de marea"
+
 ggplot(datos, aes(x = complejidad, y = riqueza, fill = zona)) +
-  geom_boxplot(alpha = 0.8) +
+  geom_boxplot(alpha = 0.6, outlier.shape = NA) +
+  geom_jitter(
+    position = position_jitterdodge(jitter.width = 0.15, jitter.height = 0.15, dodge.width = 0.75),
+    alpha = 0.35, size = 0.8
+  ) +
   labs(
+    title = "Riqueza taxonómica por zona y complejidad",
     x = "Complejidad estructural",
-    y = "Número de grupos taxonómicos",
+    y = "Número de taxones",
     fill = "Zona"
   ) +
   theme_minimal()
 ```
-En la @fig-percebes se puede observar que la abundancia de los percebes fue mayor en zona intermareal, que en la submareal en los tres niveles de complejidad. Por otro lado,  las diferencias entre complejidad baja, media y alta fueron pequeñas y no siguieron una tendencia clara. La riqueza taxonómica @fig-riqueza, no  presentó gran variabilidad ni solapamiento  entre grupos,  con  diferencias pequeñas entre zonas.
+
+La riqueza taxonómica tuvo medianas de 2 a 3 taxones en todos los grupos, con rangos que se solapan ampliamente (0 a 9 en el intermareal y 0 a 8 en el submareal). La diferencia más marcada fue la proporción de muestras sin ningún taxón, mayor en el submareal de complejidad baja (22,8 %) que en el resto de grupos (@fig-riqueza, @tbl-riqueza).
+
+## ANOVA de la riqueza taxonómica
+
+```{r}
+modelo_riq <- aov(riqueza ~ zona * complejidad, data = datos)
+summary(modelo_riq)
+```
+
+```{r}
+#| label: fig-residuos-riqueza
+#| fig-cap: "Diagnóstico de los residuos del ANOVA de la riqueza"
+
+par(mfrow = c(1, 2))
+plot(modelo_riq, which = 1:2)
+```
+
+```{r}
+TukeyHSD(modelo_riq, which = "complejidad")
+```
+
+El ANOVA de dos factores sobre la riqueza taxonómica mostró un efecto significativo de la complejidad (F(2, 527) = 7,11; p < 0,001), mientras que la zona (F(1, 527) = 3,51; p = 0,06) y la interacción entre zona y complejidad (F(2, 527) = 0,62; p = 0,54) no fueron significativas. La comparación de Tukey indicó que la riqueza fue menor en la complejidad media que en la baja (diferencia de −0,56 taxones; p = 0,018) y que en la alta (−0,74 taxones; p < 0,001), sin diferencias entre la baja y la alta (p = 0,65). Por lo tanto, la riqueza no aumentó de forma progresiva con la complejidad y la hipótesis no se respalda con estos datos. Los residuos (@Fig-residuos-riqueza) se apartan de la normalidad porque la riqueza es un conteo, por lo que estos resultados se consideran exploratorios.
+
+
+## Conclusiones
+
+La abundancia de percebes fue mayor en la zona intermareal que en la submareal, donde además cerca de un tercio de las muestras no tuvo percebes, pero no cambió entre los niveles de complejidad estructural. La riqueza taxonómica varió con la complejidad, aunque no de forma progresiva: fue menor en la complejidad media que en la baja y en la alta. Por lo tanto, los datos no respaldan la hipótesis de que una mayor complejidad estructural favorece una mayor abundancia de percebes y una mayor riqueza taxonómica. Estos resultados deben tomarse como evidencia exploratoria, porque las muestras de una misma estructura no son independientes y los supuestos del ANOVA no se cumplen del todo.
+
+
 
 
 **Nota sobre el  uso  de IA:**
-En el desarrollo de esta actividad empleo el uso de IA para filtrar los datos del archivo datos_eda.xlsx a partir del original, en la sugerencia de códigos como mainfont: "Arial, sans-serif". La estructura del trabajo, la ejecución de códigos y la interpretación de los resultados fueron realizados por mi persona.
+Para este informe utilicé Claude (Anthropic) como apoyo en las siguientes tareas: revisión de la ortografía, reducción de la Metodología, apoyo en la escritura de limpieza de datos a partir del archivo original de abundancias.
 
+
+## Referencias
+
+::: {#refs}
+:::
+
+## Información de la sesión
+
+```{r}
+sessionInfo()
+```
